@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background:black;
+  color:#00ff00;
+  font-family:monospace;
+  padding:20px;
+  font-size:15px;
+}
+
+button{
+  background:black;
+  color:#00ff00;
+  border:1px solid #00ff00;
+  padding:6px 16px;
+  margin:5px;
+  cursor:pointer;
+}
+
+input{
+  background:black;
+  color:#00ff00;
+  border:1px solid #00ff00;
+  padding:6px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="screen"></div>
+
+<script>
+
+let screen=document.getElementById("screen")
+
+function delay(ms){
+  return new Promise(r=>setTimeout(r,ms))
+}
+
+function typeLine(text,speed=45){
+  return new Promise(resolve=>{
+    let line=document.createElement("div")
+    line.innerHTML=">> "
+    screen.appendChild(line)
+
+    let i=0
+
+    function typing(){
+      if(i<text.length){
+        line.innerHTML+=text[i]
+        i++
+        setTimeout(typing,speed)
+      }else{
+        resolve()
+      }
+    }
+
+    typing()
+  })
+}
+
+async function start(){
+
+  await typeLine("Loading.....30%")
+  await delay(400)
+
+  await typeLine("Loading.....60%")
+  await delay(400)
+
+  await typeLine("Loading.....100%")
+  await delay(900)
+
+  screen.innerHTML=""
+
+  await typeLine("LET'S PLAY A GAME, JUST YOU AND ME?")
+  await delay(700)
+
+  let div=document.createElement("div")
+  div.innerHTML=">> PROCEED [Y/N]<br><br>"
+
+  screen.appendChild(div)
+
+  let y=document.createElement("button")
+  y.innerText="Y"
+
+  let n=document.createElement("button")
+  n.innerText="N"
+
+  div.appendChild(y)
+  div.appendChild(n)
+
+  y.onclick=startGame
+  n.onclick=()=>typeLine("Maybe next time.")
+}
+
+async function startGame(){
+
+  screen.innerHTML=""
+
+  await typeLine("Hello. You found me.")
+  await delay(700)
+
+  await typeLine("Do you like riddles?")
+  await delay(700)
+
+  await typeLine("Solve this riddle")
+  await delay(600)
+
+  await typeLine("")
+
+  await typeLine("I grow in silence where power stands,")
+  await typeLine("I rot the law with hidden hands.")
+  await typeLine("What am I?")
+
+  createInput(1)
+}
+
+function createInput(q){
+
+  let input=document.createElement("input")
+  input.id="answer"
+
+  let btn=document.createElement("button")
+  btn.innerText="SUBMIT"
+
+  screen.appendChild(input)
+  screen.appendChild(btn)
+
+  btn.onclick=()=>checkAnswer(q)
+
+  input.addEventListener("keypress",function(e){
+    if(e.key==="Enter"){
+      checkAnswer(q)
+    }
+  })
+}
+
+function checkAnswer(q){
+
+  let text=document.getElementById("answer").value.toLowerCase().trim()
+
+  if(q===1){
+
+    if(text==="corruption"){
+      secondQuestion()
+    }else{
+      typeLine("Nah... wrong answer.")
+    }
+
+  }
+
+  if(q===2){
+
+    if(text==="pedophile"){
+      (async()=>{
+        await typeLine("Correct.")
+        await typeLine("That one was easy, wasn't it?")
+        thirdQuestion()
+      })()
+    }else{
+      typeLine("Wrong.")
+      thirdQuestion()
+    }
+
+  }
+
+  if(q===3){
+
+    if(text==="elite"){
+      (async()=>{
+        await typeLine("Correct.")
+        await typeLine("If you solve the next one,")
+        await typeLine("I'll tell you about the crimes of an American financier.")
+        fourthQuestion()
+      })()
+    }else{
+      typeLine("Wrong.")
+      fourthQuestion()
+    }
+
+  }
+
+  if(q===4){
+
+    if(text==="society"){
+      (async()=>{
+
+        await typeLine("Correct.")
+        await typeLine("Press the button to see the truth.")
+
+        let btn=document.createElement("button")
+        btn.innerText="SEE THE TRUTH"
+
+        screen.appendChild(btn)
+
+        btn.onclick=()=>{
+
+          let file1=document.createElement("button")
+          file1.innerText="IMAGE FILE 1"
+
+          let file2=document.createElement("button")
+          file2.innerText="IMAGE FILE 2"
+
+          let video=document.createElement("button")
+          video.innerText="VIDEO FILE"
+
+          screen.appendChild(file1)
+          screen.appendChild(file2)
+          screen.appendChild(video)
+
+          file1.onclick=()=>{
+            window.open("http://127.0.0.1:5500/pedophile.jpeg","_blank")
+          }
+
+          file2.onclick=()=>{
+            window.open("http://127.0.0.1:5500/pedophile2.jpeg","_blank")
+          }
+
+          video.onclick=()=>{
+            window.open("http://127.0.0.1:5500/ScreenRecording_03-03-2026%2022-11-26_1.mov","_blank")
+          }
+
+        }
+
+      })()
+    }else{
+      typeLine("Wrong. Think about how we live together.")
+    }
+
+  }
+
+}
+
+async function secondQuestion(){
+
+  screen.innerHTML=""
+
+  await typeLine("Impressive.")
+  await delay(700)
+
+  await typeLine("Next riddle")
+  await delay(600)
+
+  await typeLine("")
+
+  await typeLine("I am the dirty hands targeting children.")
+  await typeLine("What am I?")
+
+  createInput(2)
+}
+
+async function thirdQuestion(){
+
+  screen.innerHTML=""
+
+  await typeLine("Here's your next riddle:")
+  await delay(500)
+
+  await typeLine("")
+
+  await typeLine("They walk among us but are set apart,")
+  await typeLine("Holding power, wealth, and the finest art.")
+  await typeLine("Who are they?")
+
+  createInput(3)
+}
+
+async function fourthQuestion(){
+
+  screen.innerHTML=""
+
+  await typeLine("Here's your next riddle:")
+  await delay(500)
+
+  await typeLine("")
+
+  await typeLine("We live together, follow rules,")
+  await typeLine("Share ideas, and build our schools.")
+  await typeLine("What are we?")
+
+  createInput(4)
+}
+
+start()
+
+</script>
+</body>
+</html>
